@@ -5,7 +5,7 @@ description = "Forecast users' next-month income and expenses (with category bre
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Abdullahi Adinoyi Ibrahim" }]
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "fastapi>=0.115",
     "joblib>=1.4",
@@ -47,6 +47,9 @@ exclude = ["src/old"]
 
 [tool.uv]
 default-groups = ["dev"]
+# Security floors for transitive dependencies (pulled in by the analysis/notebook extras).
+# soupsieve: CVE-2026-126190/126191/126193 · tornado: CVE-2026-126347
+constraint-dependencies = ["soupsieve>=4.0.0", "tornado>=6.6.1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
